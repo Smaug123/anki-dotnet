@@ -18,11 +18,8 @@
       projectFile = "./AnkiStatic/AnkiStatic.fsproj";
       testProjectFile = "./AnkiStatic.Test/AnkiStatic.Test.fsproj";
       pname = "anki-static";
-      dotnet-sdk = pkgs.dotnetCorePackages.combinePackages [
-        pkgs.dotnetCorePackages.sdk_11_0
-        pkgs.dotnetCorePackages.sdk_8_0
-      ];
-      dotnet-runtime = pkgs.dotnetCorePackages.runtime_8_0;
+      dotnet-sdk = pkgs.dotnetCorePackages.sdk_11_0;
+      dotnet-runtime = pkgs.dotnetCorePackages.runtime_11_0;
       version = "0.1";
       dotnetTool = dllOverride: toolName: toolVersion: hash:
         pkgs.stdenvNoCC.mkDerivation rec {
