@@ -18,7 +18,10 @@
       projectFile = "./AnkiStatic/AnkiStatic.fsproj";
       testProjectFile = "./AnkiStatic.Test/AnkiStatic.Test.fsproj";
       pname = "anki-static";
-      dotnet-sdk = pkgs.dotnet-sdk_8;
+      dotnet-sdk = pkgs.dotnetCorePackages.combinePackages [
+        pkgs.dotnetCorePackages.sdk_11_0
+        pkgs.dotnetCorePackages.sdk_8_0
+      ];
       dotnet-runtime = pkgs.dotnetCorePackages.runtime_8_0;
       version = "0.1";
       dotnetTool = dllOverride: toolName: toolVersion: hash:
@@ -47,7 +50,7 @@
               runHook postInstall
             '';
         };
-        fantomas = dotnetTool null "fantomas" (builtins.fromJSON (builtins.readFile ./.config/dotnet-tools.json)).tools.fantomas.version (builtins.head (builtins.filter (elem: elem.pname == "fantomas") deps)).hash;
+      fantomas = dotnetTool null "fantomas" (builtins.fromJSON (builtins.readFile ./.config/dotnet-tools.json)).tools.fantomas.version (builtins.head (builtins.filter (elem: elem.pname == "fantomas") deps)).hash;
     in {
       packages = {
         fantomas = fantomas;
